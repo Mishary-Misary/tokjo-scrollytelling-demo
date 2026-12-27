@@ -1,0 +1,7 @@
+This work is licensed under the Creative Commons Attribution-ShareAlike 3.0 Unported License (CC BY-SA 3.0).
+https://creativecommons.org/licenses/by-sa/3.0/
+
+Map data (data/map.js) follows the terms of its providers:
+- Coastlines and prefecture borders: Global Map Japan (Geospatial Information Authority of Japan), via https://github.com/dataofjapan/land
+  (credit required; see the provider's terms of use)
+- Railways: Natural Earth (public domain)

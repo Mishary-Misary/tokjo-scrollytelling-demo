@@ -1,0 +1,43 @@
+/* 統合UIデザイン仕様の基盤トークン。色・余白・文字はここから選ぶ */
+:root {
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px;
+
+  --font: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
+
+  --radius-s: 4px; --radius-m: 8px; --radius-l: 12px;
+  --control: 40px; --control-lg: 48px;
+  --header-h: 64px; --bar-h: 64px;
+
+  --ease-hover: cubic-bezier(0.2, 0, 0.38, 0.9);
+  --ease-enter: cubic-bezier(0, 0, 0.38, 0.9);
+
+  color-scheme: light;
+  --bg: #FFFFFF; --surface: #F4F5F7; --selected: #E6F0FB;
+  --text: #1A1D21; --text-secondary: #4A515C;
+  --primary: #0B5CAD; --primary-hover: #094A8C; --on-primary: #FFFFFF;
+  --danger: #B3261E; --danger-bg: #FCEDEC;
+  --warning: #7A4D00; --warning-bg: #FFF4DB;
+  --border-strong: #6B7280; --border: #D9DDE3; --disabled: #8A919C;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121417; --surface: #1D2025; --selected: #1E2F47;
+  --text: #ECEEF2; --text-secondary: #B4BAC4;
+  --primary: #8AB8F5; --primary-hover: #A8CBF8; --on-primary: #0B1F38;
+  --danger: #FFB4AB; --danger-bg: #3D1C19;
+  --warning: #F2C46D; --warning-bg: #362A10;
+  --border-strong: #858D9A; --border: #363B43; --disabled: #6B727D;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #121417; --surface: #1D2025; --selected: #1E2F47;
+    --text: #ECEEF2; --text-secondary: #B4BAC4;
+    --primary: #8AB8F5; --primary-hover: #A8CBF8; --on-primary: #0B1F38;
+    --danger: #FFB4AB; --danger-bg: #3D1C19;
+    --warning: #F2C46D; --warning-bg: #362A10;
+    --border-strong: #858D9A; --border: #363B43; --disabled: #6B727D;
+  }
+}
+@media (pointer: coarse) { :root { --control: 48px; } }

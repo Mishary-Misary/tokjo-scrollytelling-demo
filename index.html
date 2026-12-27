@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<!-- tools/build.py が tools/template.html から生成する。直すときはテンプレートを編集する -->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>東京事変｜Tokjo スクローリーテリング・デモ</title>
+  <meta name="description" content="SCP「1998年」カノンの東京事変を題材にした、スクローリーテリングのデモ。">
+  <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">本文へスキップ</a>
+
+  <header class="header">
+    <a class="brand" href="#main">Tokjo Scrollytelling</a>
+    <button type="button" class="btn btn-secondary" id="theme" hidden>テーマ：自動</button>
+  </header>
+  <div class="progress" aria-hidden="true"></div>
+
+  <nav class="nav" aria-label="主ナビゲーション">
+    <ul>
+      <li><a href="#record"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg><span>地図</span></a></li>
+      <li><a href="#effects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h13"/></svg><span>演出</span></a></li>
+      <li><a href="#sources"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7"/></svg><span>出典</span></a></li>
+    </ul>
+  </nav>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+      <section class="intro">
+        <p class="meta">SCP「1998年」カノン 二次創作　災害拡散の記録 2015–2043</p>
+        <h1>東京事変</h1>
+        <p class="body-long">2017年12月17日、東京都心で始まった現実性崩壊は、半日で区部の大半を、3日で関東一円を呑み込んだ。2043年に終息するまでの広がりを、約190万件の崩壊事象（模式）で追う。</p>
+        <p class="meta">点の数と位置、一部の時刻は模式値・仮案です。</p>
+        <p><a class="btn btn-primary btn-lg" href="#record">記録を読む</a></p>
+      </section>
+
+      <section id="record" aria-labelledby="record-h">
+        <h2 id="record-h">地図で追う</h2>
+        <div class="scrolly">
+          <div class="stage">
+            <figure class="figure">
+              <dl class="hud">
+                <div><dt>範囲</dt><dd id="hud-area">—</dd></div>
+                <div><dt>累計（模式）</dt><dd id="hud-count">—</dd></div>
+                <div><dt>観測網</dt><dd id="hud-status">—</dd></div>
+              </dl>
+              <div class="mapbox" id="mapbox">
+                <div class="skeleton" id="map-loading" role="status"><span class="sr-only">地図を読み込んでいます</span></div>
+                <div class="notice notice-danger" id="map-error" hidden>
+                  <p><strong>地図を表示できません。</strong>地図データの読み込みに失敗しました。通信を確かめて、もう一度読み込んでください。記録の文章はこのまま読めます。</p>
+                  <button type="button" class="btn btn-secondary" id="map-retry">もう一度読み込む</button>
+                </div>
+                <svg id="map" role="img" aria-label="関東の災害拡散地図" preserveAspectRatio="xMidYMid meet" hidden></svg>
+                <noscript><p class="notice">地図の表示にはJavaScriptが必要です。記録の文章はこのまま読めます。</p></noscript>
+              </div>
+              <figcaption>
+                <ul class="legend">
+                  <li><i class="key key-dot"></i>崩壊事象</li>
+                  <li><i class="key key-melt"></i>融解域</li>
+                  <li><i class="key key-ring"></i>圏央道</li>
+                  <li><i class="key key-outer"></i>外周</li>
+                </ul>
+                <div class="controls">
+                  <button type="button" class="btn btn-secondary" id="prev" aria-label="前の章へ">前の章</button>
+                  <span class="meta" id="pos">—</span>
+                  <button type="button" class="btn btn-secondary" id="next" aria-label="次の章へ">次の章</button>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+          <ol class="steps">
+        <li class="step" id="ch-1" data-i="1">
+          <article class="card" aria-labelledby="ch-1-t">
+            <p class="meta">序　予兆　1 / 24</p>
+            <p class="clock">2015年</p>
+            <h3 id="ch-1-t">2年前の予兆</h3>
+            <p class="headline">南関東一帯において軽微な時空間異常発生　約700万世帯に影響</p>
+            <p class="body-long">被害は軽微で、数日で収束した。のちに、レイラインの歪みが表に出た最初の兆候とみなされる。青い点は当時の異常の分布（模式）。</p>
+            
+            <div class="basis"><span>根拠</span><ul><li><span>メモ</span></li><li><span>仮案</span></li></ul></div>
+          </article>
+        </li>
+        <li class="step" id="ch-2" data-i="2">
+          <article class="card" aria-labelledby="ch-2-t">
+            <p class="meta">序　予兆　2 / 24</p>
+            <p class="clock">2017年12月17日 07:30</p>
+            <h3 id="ch-2-t">要石周辺で微小な崩壊</h3>
+            
+            <p class="body-long">12月17日（日）朝。鹿島・香取の要石や寛永寺など、老朽化したレイライン統御機構の周辺で、微小な崩壊が点々と起きる。観測網は異常と判定しなかった。</p>
+            
+            <div class="basis"><span>根拠</span><ul><li><span>メモ</span></li><li><span>仮案</span></li></ul></div>
+          </article>
+        </li>
+        <li class="step" id="ch-3" data-i="3">
+          <article class="card" aria-labelledby="ch-3-t">
+            <p class="meta">第1部　発生　3 / 24</p>
+            <p class="clock">2017年12月17日 08:40</p>
+            <h3 id="ch-3-t">都心で同時発生</h3>
+            
+            <p class="body-long">霊脈の結節点に溜まった歪みが都心で噴き出し、複数の地点で現実の融解が同時に始まる。発生を08:40と置く（仮案）。</p>
+            <p class="places">地点　大手町、日比谷</p>
+            <div class="basis"><span>根拠</span><ul><li><span>仮案</span></li></ul></div>
+          </article>
+        </li>
+        <li class="step" id="ch-4" data-i="4">
+          <article class="card" aria-labelledby="ch-4-t">
+            <p class="meta">第1部　発生　4 / 24</p>
+            <p class="clock">2017年12月17日 08:52</p>
+            <h3 id="ch-4-t">通報が集中、報道は断片的</h3>
+            
+            <p class="body-long">通報は集中するが、火災や事故は個別の事案として扱われる。発生から約12分で、断片的なニュース速報が流れ始める。</p>
+            
+            <div class="basis"><span>根拠</span><ul><li><span>仮案</span></li></ul></div>
+          </article>
+        </li>
+        <li class="step" id="ch-5" data-i="5">
+          <article class="card" aria-labelledby="ch-5-t">
+            <p class="meta">第1部　発生　5 / 24</p>
+            <p class="clock">2017年12月17日 09:17</p>
+            <h3 id="ch-5-t">第一報、発生から37分</h3>
+            
+            <p class="body-long">汐留の放送局が、一連の事象を一つの災害として臨時ニュースで伝える。人体発火、現実性の不安定化、アノマリーの多発、次元崩壊、急な気温変化が報じられた。</p>
+            <p class="places">地点　汐留：第一報</p>
+            <div class="basis"><span>根拠</span><ul><li><a href="https://scp-jp.wikidot.com/tokyo-incidents">原典</a></li><li><a href="https://pseudo-scp-jp.wikidot.com/msr:headcanon-about-tokjo">ヘッドカノン</a></li><li><span>仮案</span></li></ul></div>
+          </article>
+        </li>
+        <li class="step" id="ch-6" data-i="6">
+          <article class="card" aria-labelledby="ch-6-t">
+            <p class="meta">第1部　発生　6 / 24</p>
+            <p class="clock">2017年12月17日 09:30</p>
+            <h3 id="ch-6-t">インフラの反転</h3>
+            
+            <p class="body-long">大手町で上下水道が逆流し、お台場では高圧電流が噴き上がって埋立地を壊す。当初は誤報や悪戯も疑われた。</p>
+            <p class="places">地点　大手町：上下水道の逆流、お台場：電流の噴出</p>
+            <div class="basis"><span>根拠</span><ul><li><a href="https://scp-jp.wikidot.com/tokyo-incidents">原典</a></li></ul></div>
+          </article>
+        </li>
+        <li class="step" id="ch-7" data-i="7">
+          <article class="card" aria-labelledby="ch-7-t">
+            <p class="meta">第1部　発生　7 / 24</p>
+            <p class="clock">2017年12月17日 10:30</p>
+            <h3 id="ch-7-t">概念震災</h3>
+            
+            <p class="body-long">浅草と秋葉原で区画が置き換わり、ライフラインとGPSが停止、火災が同時多発する。地盤の異常が時空と認知を揺らす「概念震災」と判明。</p>
+            <p class="places">地点　浅草：区画置換、秋葉原：区画置換</p>
+            <div class="basis"><span>根拠</span><ul><li><a href="https://scp-jp.wikidot.com/tokyo-incidents">原典</a></li><li><span>仮案</span></li></ul></div>
+          </article>
+        </li>
+        <li class="step" id="ch-8" data-i="8">
+          <article class="card" aria-labelledby="ch-8-t">
+            <p class="meta">第1部　発生　8 / 24</p>
+            <p class="clock">2017年12月17日 11:57</p>
+            <h3 id="ch-8-t">区部の機能停止</h3>
+            
+            <p class="body-long">区部の大半で自治体が機能を失い、死者は4万人超。文京・墨田・台東・目黒と連絡が途絶し、千代田でも置換を確認。政府は都心の放棄に傾く。</p>
+            <p class="places">地点　文京：途絶、台東：途絶、墨田：途絶、目黒：途絶、千代田：置換</p>
+            <div class="basis"><span>根拠</span><ul><li><a href="https://scp-jp.wikidot.com/tokyo-incidents">原典</a></li></ul></div>
+          </article>
+        </li>
+        <li class="step" id="ch-9" data-i="9">
+          <article class="card" aria-labelledby="ch-9-t">
+            <p class="meta">第2部　拡大　9 / 24</p>
+            <p class="clock">2017年12月17日 21:00</p>
+            <h3 id="ch-9-t">23区全域へ</h3>
+            
+            <p class="body-long">崩壊は23区の全域に及び、旧区部は別の空間と化す。政府機能は立川やさいたまへ移り始め、多摩や隣県まで逃れれば助かると考えられていた。</p>
+            <p class="places">地点　立川：移転先、さいたま：移転先</p>
+            <div class="basis"><span>根拠</span><ul><li><a href="https://pseudo-scp-jp.wikidot.com/1998-tokyo-jihen-alternative">オルタナ</a></li><li><span>仮案</span></li></ul></div>
+          </article>
+        </li>
+        <li class="step" id="ch-10" data-i="10">
+          <article class="card" aria-labelledby="ch-10-t">
+            <p class="meta">第2部　拡大　10 / 24</p>
+            <p class="clock">2017年12月18日 10:00</p>
+            <h3 id="ch-10-t">EVE量子パルス</h3>
+            
+            <p class="body-long">区部からパルスが波状に広がる。現実性崩壊への対処を整えた地域を、人工物の溶解と消失という別の軸の被害が襲う。</p>
+            
+            <div class="basis"><span>根拠</span><ul><li><a href="https://pseudo-scp-jp.wikidot.com/1998-tokyo-jihen-alternative">オルタナ</a></li><li><span>メモ</span></li><li><span>仮案</span></li></ul></div>
+          </article>
+        </li>
+        <li class="step" id="ch-11" data-i="11">
+          <article class="card" aria-labelledby="ch-11-t">
+            <p class="meta">第2部　拡大　11 / 24</p>
+            <p class="clock">2017年12月18日 15:00</p>
+            <h3 id="ch-11-t">移転先の再被災</h3>
+            
+            <p class="body-long">現実錨を据えて持ちこたえるはずだった立川とさいたまが再び被災。避難者を受け入れた学校や病院も、市街地ごと失われる。</p>
+            <p class="places">地点　立川：再被災、さいたま：再被災</p>
+            <div class="basis"><span>根拠</span><ul><li><a href="https://pseudo-scp-jp.wikidot.com/1998-tokyo-jihen-alternative">オルタナ</a></li><li><span>メモ</span></li><li><span>仮案</span></li></ul></div>
+          </article>
+        </li>
+        <li class="step" id="ch-12" data-i="12">
+          <article class="card" aria-labelledby="ch-12-t">
+            <p class="meta">第2部　拡大　12 / 24</p>
+            <p class="clock">2017年12月18日 22:00</p>
+            <h3 id="ch-12-t">外縁の飛び地</h3>
+            
+            <p class="body-long">東京から離れた土地にも崩壊が点々と現れる。要石を失った鹿島・香取から水戸・つくばにかけて、つながらない被害が広がる。</p>
+            
+            <div class="basis"><span>根拠</span><ul><li><span>メモ</span></li><li><span>仮案</span></li></ul></div>
+          </article>
+        </li>
+        <li class="step" id="ch-13" data-i="13">
+          <article class="card" aria-labelledby="ch-13-t">
+            <p class="meta">第2部　拡大　13 / 24</p>
+            <p class="clock">2017年12月19日 12:30</p>
+            <h3 id="ch-13-t">ビルの豪雨</h3>
+            
+            <p class="body-long">渋谷上空約4000mに1〜2km規模のビル群が転移し、落下し始める。GPSも地図も役に立たず、空路で脱出できたのはごく一部。</p>
+            <p class="places">地点　渋谷：上空にビル群</p>
+            <div class="basis"><span>根拠</span><ul><li><a href="https://scp-jp.wikidot.com/tokyo-incidents">原典</a></li></ul></div>
+          </article>
+        </li>
+        <li class="step" id="ch-14" data-i="14">
+          <article class="card" aria-labelledby="ch-14-t">
+            <p class="meta">第2部　拡大　14 / 24</p>
+            <p class="clock">2017年12月19日 18:00</p>
+            <h3 id="ch-14-t">関東一円へ</h3>
+            
+            <p class="body-long">融解域が区部の外へ広がる。崩壊は中心ほど密で、関東一帯で人工物の溶解と消失が続く。</p>
+            
+            <div class="basis"><span>根拠</span><ul><li><a href="https://pseudo-scp-jp.wikidot.com/1998-tokyo-jihen-alternative">オルタナ</a></li><li><span>メモ</span></li><li><span>仮案</span></li></ul></div>
+          </article>
+        </li>
+        <li class="step" id="ch-15" data-i="15">
+          <article class="card" aria-labelledby="ch-15-t">
+            <p class="meta">第3部　波及と再建　15 / 24</p>
+            <p class="clock">2017年12月下旬</p>
+            <h3 id="ch-15-t">関東を囲む街</h3>
+            
+            <p class="body-long">甲府、沼津、佐久、沼田、白河、いわき。関東を囲む街にも崩壊が相次ぐ。のちに復興の足場となる「環東京地域」も、無傷ではなかった。</p>
+            
+            <div class="basis"><span>根拠</span><ul><li><span>メモ</span></li><li><a href="https://pseudo-scp-jp.wikidot.com/msr:tokjo-glossary">用語集</a></li><li><span>仮案</span></li></ul></div>
+          </article>
+        </li>
+        <li class="step" id="ch-16" data-i="16">
+          <article class="card" aria-labelledby="ch-16-t">
+            <p class="meta">第3部　波及と再建　16 / 24</p>
+            <p class="clock">2017年12月末</p>
+            <h3 id="ch-16-t">関東の外へ</h3>
+            
+            <p class="body-long">崩壊の分布は関東の外へ薄く裾を引き、山中や海上を含むあちこちに単発の災害が散る。安曇野や魚沼、阿武隈などでは大きな被害も出る。多くは余波を残さず収まるが、被害は局地的に深い。</p>
+            
+            <div class="basis"><span>根拠</span><ul><li><span>メモ</span></li><li><span>仮案</span></li></ul></div>
+          </article>
+        </li>
+        <li class="step" id="ch-17" data-i="17">
+          <article class="card" aria-labelledby="ch-17-t">
+            <p class="meta">第3部　波及と再建　17 / 24</p>
+            <p class="clock">2018年1月7日</p>
+            <h3 id="ch-17-t">新都心・前橋と「東京事変」</h3>
+            
+            <p class="body-long">前橋を新都心として、正常性維持機関が強権を持つ挙国一致政権が立つ。この地も時おり余震に揺れるが、中枢の再建が進められる。</p>
+            
+            <div class="basis"><span>根拠</span><ul><li><a href="https://scp-jp.wikidot.com/tokyo-incidents">原典</a></li><li><a href="https://pseudo-scp-jp.wikidot.com/msr:headcanon-about-tokjo">ヘッドカノン</a></li><li><a href="https://pseudo-scp-jp.wikidot.com/1998-tokyo-jihen-alternative">オルタナ</a></li><li><span>メモ</span></li></ul></div>
+          </article>
+        </li>
+        <li class="step" id="ch-18" data-i="18">
+          <article class="card" aria-labelledby="ch-18-t">
+            <p class="meta">第4部　融解と後退　18 / 24</p>
+            <p class="clock">2018年春</p>
+            <h3 id="ch-18-t">融解域が最大に</h3>
+            
+            <p class="body-long">融解域は、のちにトーキョー・サークルとなる圏央道の環を越える。内側では距離や面積の感覚も歪む。</p>
+            
+            <div class="basis"><span>根拠</span><ul><li><span>メモ</span></li><li><span>仮案</span></li><li><a href="https://scp-jp.wikidot.com/qingtan-5-years-after-the-gskd">旧想定（5年後）</a></li></ul></div>
+          </article>
+        </li>
+        <li class="step" id="ch-19" data-i="19">
+          <article class="card" aria-labelledby="ch-19-t">
+            <p class="meta">第4部　融解と後退　19 / 24</p>
+            <p class="clock">2019年ごろ</p>
+            <h3 id="ch-19-t">瓦礫の山</h3>
+            
+            <p class="body-long">崩れた市街と降り積もった構造物は、武蔵野と東京湾に山をなす。武蔵野の山は「東京新山」と呼ばれる。湾の瓦礫は沖合まで組み上がり、かつて夢想された超巨大建築を思わせる姿になる。</p>
+            
+            <div class="basis"><span>根拠</span><ul><li><span>メモ</span></li><li><span>仮案</span></li></ul></div>
+          </article>
+        </li>
+        <li class="step" id="ch-20" data-i="20">
+          <article class="card" aria-labelledby="ch-20-t">
+            <p class="meta">第4部　融解と後退　20 / 24</p>
+            <p class="clock">2020年ごろ</p>
+            <h3 id="ch-20-t">後退と線引き</h3>
+            
+            <p class="body-long">正常性維持機関と政府の対策で融解域は後退するが、北から北東、西では武蔵野線の外まで張り出して残る。圏央道を境に国の管轄区域が引き直される。死者・行方不明者は約1000万人とされる。</p>
+            
+            <div class="basis"><span>根拠</span><ul><li><span>メモ</span></li><li><a href="https://pseudo-scp-jp.wikidot.com/msr:headcanon-about-tokjo">ヘッドカノン</a></li><li><a href="https://scp-jp.wikidot.com/qingtan-5-years-after-the-gskd">旧想定（5年後）</a></li><li><span>仮案</span></li></ul></div>
+          </article>
+        </li>
+        <li class="step" id="ch-21" data-i="21">
+          <article class="card" aria-labelledby="ch-21-t">
+            <p class="meta">第5部　災下の東京　21 / 24</p>
+            <p class="clock">2020年代</p>
+            <h3 id="ch-21-t">周縁の企業都市とスラム</h3>
+            
+            <p class="body-long">圏央道沿いには企業都市が並び、その間をスラム群が埋める。環の中では崩壊がしばしば起こり、外周の内側でも時おり災害が発生する。</p>
+            
+            <div class="basis"><span>根拠</span><ul><li><span>メモ</span></li><li><a href="https://pseudo-scp-jp.wikidot.com/1998-tokyo-circle">サークル</a></li><li><a href="https://pseudo-scp-jp.wikidot.com/msr:tokjo-autonomous-regions">自治区一覧</a></li><li><span>仮案</span></li></ul></div>
+          </article>
+        </li>
+        <li class="step" id="ch-22" data-i="22">
+          <article class="card" aria-labelledby="ch-22-t">
+            <p class="meta">第5部　災下の東京　22 / 24</p>
+            <p class="clock">2028年ごろ</p>
+            <h3 id="ch-22-t">ODSE産業</h3>
+            
+            <p class="body-long">ODSEは別次元・空間探索の略。2023年の異災特区設置法を経て、被災地に重なった別次元から非基底資源（物質・生物・技術・知識）を持ち帰る産業が育つ。利益は大きいが、装備がなければ第一級危険地域では数分ももたず、資源の扱いを誤れば崩壊を招く。</p>
+            <p class="places">地点　第一級危険地域：旧23区、第一級危険地域：川崎市北部</p>
+            <div class="basis"><span>根拠</span><ul><li><a href="https://scp-jp.wikidot.com/qingtan-what-is-odse">旧想定（異災特区）</a></li><li><span>仮案</span></li></ul></div>
+          </article>
+        </li>
+        <li class="step" id="ch-23" data-i="23">
+          <article class="card" aria-labelledby="ch-23-t">
+            <p class="meta">第5部　災下の東京　23 / 24</p>
+            <p class="clock">2030年代</p>
+            <h3 id="ch-23-t">災下東京の自治特区</h3>
+            
+            <p class="body-long">危険な内側にも、結界や技術を頼りに暮らしを保つ自治区が生まれる。崩壊は落ち着いたとはいえ、なお月に数千件の規模で続いている。</p>
+            
+            <div class="basis"><span>根拠</span><ul><li><span>メモ</span></li><li><a href="https://pseudo-scp-jp.wikidot.com/msr:tokjo-glossary">用語集</a></li><li><a href="https://pseudo-scp-jp.wikidot.com/msr:tokjo-autonomous-regions">自治区一覧</a></li><li><a href="https://scp-jp.wikidot.com/qingtan-5-years-after-the-gskd">旧想定（5年後）</a></li><li><span>仮案</span></li></ul></div>
+          </article>
+        </li>
+        <li class="step" id="ch-24" data-i="24">
+          <article class="card" aria-labelledby="ch-24-t">
+            <p class="meta">終章　終息　24 / 24</p>
+            <p class="clock">2043年12月</p>
+            <h3 id="ch-24-t">災害の終息</h3>
+            
+            <p class="body-long">2043年12月、26年続いた現実性崩壊が急速に収まり、世界終焉級の指定が解かれる。融解域は消え、点滅していた崩壊も止む。自治区と企業都市は、その後の時代へ向かう。</p>
+            
+            <div class="basis"><span>根拠</span><ul><li><a href="https://scp-jp.wikidot.com/tokyo-incidents">原典</a></li><li><a href="https://pseudo-scp-jp.wikidot.com/msr:tokjo-glossary">用語集</a></li><li><a href="https://pseudo-scp-jp.wikidot.com/1998-tokyo-circle">サークル</a></li><li><span>仮案</span></li></ul></div>
+          </article>
+        </li>
+          </ol>
+        </div>
+        <p class="sr-only" id="live" aria-live="polite"></p>
+      </section>
+
+      <section id="effects" aria-labelledby="effects-h">
+        <h2 id="effects-h">演出の見本</h2>
+        <p class="column">スクロールに連動する動きは、CSSだけで作っています。対応していないブラウザと「動きを減らす」設定では、完成した状態を表示します。</p>
+        <div class="cards">
+          <article class="card fx">
+            <h3>件数が増える</h3>
+            <p class="big"><span class="countup" aria-hidden="true"></span><span class="sr-only">約192万件</span></p>
+            <p class="meta">2043年12月までの崩壊事象の累計（模式値）</p>
+          </article>
+
+          <article class="card fx">
+            <h3>線が伸びる</h3>
+            <div class="route">
+              <span class="route-line" aria-hidden="true"></span>
+              <ol>
+                <li><strong>08:40</strong>発生（仮案）</li>
+                <li><strong>08:52</strong>断片的な速報</li>
+                <li><strong>09:17</strong>第一報</li>
+              </ol>
+            </div>
+            <p class="meta">2017年12月17日。発生から第一報まで37分。</p>
+          </article>
+
+          <article class="card fx fx-wide">
+            <h3>コマ送り</h3>
+            <div class="film"><ol class="frames" id="frames"></ol></div>
+            <p class="meta">融解域の形の変化（模式）</p>
+          </article>
+
+          <article class="card fx">
+            <h3>前後の比較</h3>
+            <div class="compare" id="compare">
+              <div class="compare-pane" id="before"></div>
+              <div class="compare-pane compare-after" id="after"></div>
+            </div>
+            <p class="meta">左側が2017年12月17日08:40、右側が2018年春の分布</p>
+            <div class="controls" id="compare-controls" hidden>
+              <button type="button" class="btn btn-secondary" data-wipe="0">事前を表示</button>
+              <button type="button" class="btn btn-secondary" data-wipe="100">事後を表示</button>
+            </div>
+            <label class="range" id="compare-range" hidden><span>事後の表示幅</span><input type="range" min="0" max="100" value="50"></label>
+          </article>
+
+          <article class="card fx">
+            <h3>黒塗りが外れる</h3>
+            <p class="body-long doc">政府は<span class="redact">都心の放棄</span>に傾く。死者・行方不明者は<span class="redact">約1000万人</span>とされる。</p>
+            <p class="meta">記録本文からの抜粋</p>
+            <button type="button" class="btn btn-secondary" id="unredact" hidden>黒塗りを外した状態で固定</button>
+          </article>
+        </div>
+      </section>
+
+      <section id="sources" aria-labelledby="sources-h" class="column">
+        <h2 id="sources-h">出典</h2>
+        <ul class="list">
+          <li><a href="https://scp-jp.wikidot.com/tokyo-incidents">東京事変</a>（Ryu JP）</li>
+          <li><a href="https://pseudo-scp-jp.wikidot.com/1998-tokyo-jihen-alternative">東京事変・オルタナティヴ - 1998年</a>（「Seafield13の1998年」シリーズ）</li>
+          <li><a href="https://pseudo-scp-jp.wikidot.com/1998-tokyo-circle">1998年：トーキョー・サークル</a>（「Seafield13の1998年」シリーズ）</li>
+          <li><a href="https://pseudo-scp-jp.wikidot.com/msr:headcanon-about-tokjo">MSR: headcanon about Tokjo</a>（Mishary）</li>
+          <li><a href="https://pseudo-scp-jp.wikidot.com/msr:tokjo-autonomous-regions">MSR: tokjo autonomous regions</a>（記載なし）</li>
+          <li><a href="https://pseudo-scp-jp.wikidot.com/msr:tokjo-glossary">MSR: tokjo glossary</a>（記載なし）</li>
+          <li><a href="https://scp-jp.wikidot.com/qingtan-what-is-odse">第一級異災特区での別次元・空間探索産業について</a>（Mishary）</li>
+          <li><a href="https://scp-jp.wikidot.com/qingtan-5-years-after-the-gskd">識者の目線 - 南関東大災害から5年</a>（Mishary）</li>
+          <li><a href="https://pseudo-scp-jp.wikidot.com/msr:tokjo-background">MSR: tokjo background</a>（記載なし）</li>
+          <li>海岸線・都県界：<a href="https://github.com/dataofjapan/land">地球地図日本（国土地理院）、dataofjapan/land 経由</a></li>
+          <li>鉄道：<a href="https://www.naturalearthdata.com/">Natural Earth</a></li>
+        </ul>
+        <p>本ページの内容は<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a>で提供します。地図データは各提供元の条件に従います。</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer"><p class="meta">Tokjo スクローリーテリング・デモ</p></footer>
+  <script src="assets/app.js"></script>
+</body>
+</html>

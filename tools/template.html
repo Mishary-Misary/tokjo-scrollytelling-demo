@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<!-- tools/build.py が tools/template.html から生成する。直すときはテンプレートを編集する -->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>東京事変｜Tokjo スクローリーテリング・デモ</title>
+  <meta name="description" content="SCP「1998年」カノンの東京事変を題材にした、スクローリーテリングのデモ。">
+  <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">本文へスキップ</a>
+
+  <header class="header">
+    <a class="brand" href="#main">Tokjo Scrollytelling</a>
+    <button type="button" class="btn btn-secondary" id="theme" hidden>テーマ：自動</button>
+  </header>
+  <div class="progress" aria-hidden="true"></div>
+
+  <nav class="nav" aria-label="主ナビゲーション">
+    <ul>
+      <li><a href="#record"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg><span>地図</span></a></li>
+      <li><a href="#effects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h13"/></svg><span>演出</span></a></li>
+      <li><a href="#sources"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7"/></svg><span>出典</span></a></li>
+    </ul>
+  </nav>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+      <section class="intro">
+        <p class="meta">SCP「1998年」カノン 二次創作　災害拡散の記録 2015–2043</p>
+        <h1>東京事変</h1>
+        <p class="body-long">{{LEAD}}</p>
+        <p class="meta">点の数と位置、一部の時刻は模式値・仮案です。</p>
+        <p><a class="btn btn-primary btn-lg" href="#record">記録を読む</a></p>
+      </section>
+
+      <section id="record" aria-labelledby="record-h">
+        <h2 id="record-h">地図で追う</h2>
+        <div class="scrolly">
+          <div class="stage">
+            <figure class="figure">
+              <dl class="hud">
+                <div><dt>範囲</dt><dd id="hud-area">—</dd></div>
+                <div><dt>累計（模式）</dt><dd id="hud-count">—</dd></div>
+                <div><dt>観測網</dt><dd id="hud-status">—</dd></div>
+              </dl>
+              <div class="mapbox" id="mapbox">
+                <div class="skeleton" id="map-loading" role="status"><span class="sr-only">地図を読み込んでいます</span></div>
+                <div class="notice notice-danger" id="map-error" hidden>
+                  <p><strong>地図を表示できません。</strong>地図データの読み込みに失敗しました。通信を確かめて、もう一度読み込んでください。記録の文章はこのまま読めます。</p>
+                  <button type="button" class="btn btn-secondary" id="map-retry">もう一度読み込む</button>
+                </div>
+                <svg id="map" role="img" aria-label="関東の災害拡散地図" preserveAspectRatio="xMidYMid meet" hidden></svg>
+                <noscript><p class="notice">地図の表示にはJavaScriptが必要です。記録の文章はこのまま読めます。</p></noscript>
+              </div>
+              <figcaption>
+                <ul class="legend">
+                  <li><i class="key key-dot"></i>崩壊事象</li>
+                  <li><i class="key key-melt"></i>融解域</li>
+                  <li><i class="key key-ring"></i>圏央道</li>
+                  <li><i class="key key-outer"></i>外周</li>
+                </ul>
+                <div class="controls">
+                  <button type="button" class="btn btn-secondary" id="prev" aria-label="前の章へ">前の章</button>
+                  <span class="meta" id="pos">—</span>
+                  <button type="button" class="btn btn-secondary" id="next" aria-label="次の章へ">次の章</button>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+          <ol class="steps">
+{{STEPS}}
+          </ol>
+        </div>
+        <p class="sr-only" id="live" aria-live="polite"></p>
+      </section>
+
+      <section id="effects" aria-labelledby="effects-h">
+        <h2 id="effects-h">演出の見本</h2>
+        <p class="column">スクロールに連動する動きは、CSSだけで作っています。対応していないブラウザと「動きを減らす」設定では、完成した状態を表示します。</p>
+        <div class="cards">
+          <article class="card fx">
+            <h3>件数が増える</h3>
+            <p class="big"><span class="countup" aria-hidden="true"></span><span class="sr-only">約192万件</span></p>
+            <p class="meta">2043年12月までの崩壊事象の累計（模式値）</p>
+          </article>
+
+          <article class="card fx">
+            <h3>線が伸びる</h3>
+            <div class="route">
+              <span class="route-line" aria-hidden="true"></span>
+              <ol>
+                <li><strong>08:40</strong>発生（仮案）</li>
+                <li><strong>08:52</strong>断片的な速報</li>
+                <li><strong>09:17</strong>第一報</li>
+              </ol>
+            </div>
+            <p class="meta">2017年12月17日。発生から第一報まで37分。</p>
+          </article>
+
+          <article class="card fx fx-wide">
+            <h3>コマ送り</h3>
+            <div class="film"><ol class="frames" id="frames"></ol></div>
+            <p class="meta">融解域の形の変化（模式）</p>
+          </article>
+
+          <article class="card fx">
+            <h3>前後の比較</h3>
+            <div class="compare" id="compare">
+              <div class="compare-pane" id="before"></div>
+              <div class="compare-pane compare-after" id="after"></div>
+            </div>
+            <p class="meta">左側が2017年12月17日08:40、右側が2018年春の分布</p>
+            <div class="controls" id="compare-controls" hidden>
+              <button type="button" class="btn btn-secondary" data-wipe="0">事前を表示</button>
+              <button type="button" class="btn btn-secondary" data-wipe="100">事後を表示</button>
+            </div>
+            <label class="range" id="compare-range" hidden><span>事後の表示幅</span><input type="range" min="0" max="100" value="50"></label>
+          </article>
+
+          <article class="card fx">
+            <h3>黒塗りが外れる</h3>
+            <p class="body-long doc">政府は<span class="redact">都心の放棄</span>に傾く。死者・行方不明者は<span class="redact">約1000万人</span>とされる。</p>
+            <p class="meta">記録本文からの抜粋</p>
+            <button type="button" class="btn btn-secondary" id="unredact" hidden>黒塗りを外した状態で固定</button>
+          </article>
+        </div>
+      </section>
+
+      <section id="sources" aria-labelledby="sources-h" class="column">
+        <h2 id="sources-h">出典</h2>
+        <ul class="list">
+{{SOURCES}}
+          <li>海岸線・都県界：<a href="https://github.com/dataofjapan/land">地球地図日本（国土地理院）、dataofjapan/land 経由</a></li>
+          <li>鉄道：<a href="https://www.naturalearthdata.com/">Natural Earth</a></li>
+        </ul>
+        <p>本ページの内容は<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja">CC BY-SA 3.0</a>で提供します。地図データは各提供元の条件に従います。</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer"><p class="meta">Tokjo スクローリーテリング・デモ</p></footer>
+  <script src="assets/app.js"></script>
+</body>
+</html>
