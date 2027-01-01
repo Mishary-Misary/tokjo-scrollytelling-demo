@@ -10,6 +10,7 @@
 | --- | --- |
 | `wikidot.txt` | 本体。全文をコピーして練習ページに貼る |
 | `index.html` | 手元や GitHub Pages で見るための簡易プレビュー |
+| `boards.py` | 固定の日付板の時刻と年月日の表。`wikidot.txt` の CSS を書き換える |
 | `preview.py` | `wikidot.txt` から `index.html` を作る（`python3 -I preview.py`） |
 
 ## 入っている演出
@@ -29,8 +30,9 @@
 
 ## 書き換え方
 
-- **時刻を直す**：CSS の `@keyframes sk-to-skN` の数字（`ht ho`＝時、`mh ml`＝分、`et eo`＝経過時間）と、本文内の `sk-time`・`sk-el`（動かない環境用の表示）を合わせて直す。
-- **時刻の区画を足す**：`sk-ev sk-kN sk-skN` を複製し、`timeline-scope` の一覧、`.sk-skN{view-timeline:--skN block}`、章の板（`.sk-bNN`）の `animation` と `animation-timeline`、`@keyframes sk-to-skN` を足す。
+- **時刻・年月日を直す**：`boards.py` の表を直して `python3 -I boards.py`、続けて `python3 -I preview.py`。本文側の `sk-time`・`sk-el`・`sk-ymh`（動かない環境用の表示）も合わせる。
+- **区画を足す**：本文に `sk-ev sk-kN sk-skN`（年表は `sk-era sk-yaN`）の区画を足し、`boards.py` の表に同じ印の行を足す。
+- **回る向き**：数字は時間の向きに回る（先へは 0→9 の順、戻ると逆）。
 - **日付の扉の数字**：`[[span class="sk-r sk-n17"]]7[[/span]]`。`sk-n` の後は「10＋表示する数字」。新しい数字には CSS に `.sk-nN{--sk-n:N}` を足す。
 - **幅いっぱいをやめる**：先頭の `[[module CSS]]` を消す。この指定はサイドバーを左端に引っ込める（左端に触れると出る）。
 

@@ -59,6 +59,19 @@ body{overflow-x:clip}
 .sk-mo{font-size:1.15rem; color:var(--sk-red); font-weight:600}
 .sk-era .sk-erabody{padding-top:1.5rem}
 
+/* 冒頭の一文 */
+.sk-prtime{font-size:clamp(2rem, 10vw, 5rem); font-weight:300; line-height:1.3; font-variant-numeric:tabular-nums}
+.sk-prname{font-size:clamp(1.6rem, 8vw, 4rem); font-weight:700; margin-top:1.5rem; line-height:1.5}
+.sk-prsub{max-width:30rem; margin-top:2rem; padding:0 1.5rem; line-height:2.2}
+/* 章の扉 */
+.sk-chapter{display:grid; place-content:center; justify-items:center; min-height:80vh; min-height:80svh; text-align:center}
+.sk-chapno{font-size:.9rem; letter-spacing:.5em; color:var(--sk-dim)}
+.sk-chapname{font-size:clamp(2.4rem, 12vw, 5rem); font-weight:600; letter-spacing:.2em; margin-top:1rem}
+.sk-dd{font-size:1.15rem; color:var(--sk-red); font-weight:600}
+.sk-sub2{font-size:1.25rem; margin-top:.6rem; letter-spacing:.14em}
+.sk-sub3{font-size:.9rem; margin-top:1.4rem; color:var(--sk-dim)}
+.sk-blank{color:var(--sk-dim); font-size:.85rem}
+
 /* 日付扉 */
 .sk-day{position:relative; overflow-x:clip}
 .sk-day-in{display:grid; align-content:center; justify-items:center; min-height:80vh; min-height:80svh; text-align:center}
@@ -67,7 +80,7 @@ body{overflow-x:clip}
   font-variant-numeric:tabular-nums; white-space:nowrap}
 .sk-dot{color:var(--sk-red)}
 .sk-r{display:inline-block; position:relative; height:1.1em; line-height:1.1em; overflow:clip; vertical-align:top}
-.sk-n10{--sk-n:10} .sk-n11{--sk-n:11} .sk-n12{--sk-n:12} .sk-n17{--sk-n:17} .sk-n18{--sk-n:18} .sk-n19{--sk-n:19}
+.sk-n10{--sk-n:10} .sk-n11{--sk-n:11} .sk-n12{--sk-n:12} .sk-n17{--sk-n:17} .sk-n18{--sk-n:18} .sk-n19{--sk-n:19} .sk-n13{--sk-n:13} .sk-n15{--sk-n:15}
 .sk-week{font-size:1.25rem; letter-spacing:.6em; border-top:1px solid #444; padding-top:.8rem; margin-top:.5rem}
 .sk-sub{margin-top:2rem; font-size:.9rem; color:var(--sk-dim); padding:0 1.5rem}
 
@@ -220,6 +233,13 @@ body{overflow-x:clip}
   .sk-x2:after{animation:sk-peel linear both; animation-timeline:view(); animation-range:cover 25% cover 42%}
   @keyframes sk-peel{from{transform:scaleX(1)} to{transform:scaleX(0)}}
 
+  /* 冒頭の一文と章の扉 */
+  .sk-prname{animation:sk-hit linear both; animation-timeline:--skday; animation-range:contain 5% contain 30%}
+  @keyframes sk-hit{0%{opacity:0; scale:1.6; color:var(--sk-red)} 60%{opacity:1; scale:1; color:var(--sk-red)} 100%{color:var(--sk-fg)}}
+  .sk-prsub{animation:sk-up linear both; animation-timeline:--skday; animation-range:contain 30% contain 55%}
+  .sk-chapname{animation:sk-veil linear both; animation-timeline:view(); animation-range:entry 30% cover 45%}
+  @keyframes sk-veil{from{clip-path:inset(0 0 100% 0); filter:blur(6px)} to{clip-path:inset(0 0 0 0); filter:blur(0)}}
+
   /* 撤退の図：時刻の順に伸びる */
   .sk-gantt{view-timeline:--skg block}
   .sk-bar{animation:sk-grow linear both; animation-timeline:--skg; animation-range:cover 15% cover 35%}
@@ -233,14 +253,12 @@ body{overflow-x:clip}
   @keyframes sk-focus{from{opacity:0; letter-spacing:.5em; filter:blur(8px)}}
 }}
 
-/* 固定の日付板：章の中では同じ場所に留まり、変わる桁だけが回る。
-   時刻を直すときは下の @keyframes sk-to-◯ の数字を直す（ht ho＝時、mh ml＝分、et eo＝経過時間） */
+/* 固定の日付板：章の中では同じ場所に留まり、変わる桁だけが回る。時刻と年月日は boards.py の表で直す */
 .sk-board{display:none}
 .sk-board p{display:contents}
 .sk-board br{display:none}
 .sk-d{display:inline-block; position:relative; width:.6em; height:1.1em; line-height:1.1em; overflow:clip; vertical-align:top}
-.sk-d:after{content:"0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9"; white-space:pre; position:absolute; left:0; top:0;
-  width:100%; text-align:center; translate:0 calc(var(--sk-n, 0) * -1.1em)}
+.sk-d:after{white-space:pre; position:absolute; left:0; top:0; width:100%; text-align:center; translate:0 calc(var(--sk-n, 0) * -1.1em)}
 .sk-ht{--sk-n:var(--sk-ht)}
 .sk-ho{--sk-n:var(--sk-ho)}
 .sk-mh{--sk-n:var(--sk-mh)}
@@ -253,49 +271,23 @@ body{overflow-x:clip}
 .sk-y4{--sk-n:var(--sk-y4)}
 .sk-m1{--sk-n:var(--sk-m1)}
 .sk-m2{--sk-n:var(--sk-m2)}
-.sk-et{opacity:var(--sk-et)}
-.sk-m1{opacity:var(--sk-m1)}
+.sk-da{--sk-n:var(--sk-da)}
+.sk-db{--sk-n:var(--sk-db)}
+.sk-et{opacity:var(--sk-etv)}
+.sk-m1{opacity:var(--sk-m1v)}
+.sk-da{opacity:var(--sk-dav)}
 @media (prefers-reduced-motion:no-preference){
   .sk-d:after{transition:translate .8s cubic-bezier(.3,.8,.25,1)}
+  .sk-d, .sk-yboard .sk-mo, .sk-yboard .sk-dd{transition:opacity .4s}
 }
 @supports (animation-timeline:view()) and (timeline-scope:--a){
-  .sk-chap, .sk-hist{timeline-scope:--sk1, --sk2, --sk3, --sk4, --sk5, --sk6, --sk7, --sk8, --ya1, --ya2, --ya3, --yb1, --yb2, --yb3}
   .sk-board{display:flex; position:sticky; top:0; z-index:6; align-items:baseline; flex-wrap:wrap; column-gap:1rem; line-height:1.2}
   .sk-tboard{padding:.7rem 1.25rem 1.2rem; background:linear-gradient(rgb(13 13 15/.97) 75%, rgb(13 13 15/0))}
-  .sk-yboard{padding:.8rem 0 .6rem; background:var(--sk-bg); border-bottom:1px solid #444}
+  .sk-yboard{column-gap:.6rem; padding:.8rem 0 .6rem; background:var(--sk-bg); border-bottom:1px solid #444}
   .sk-clk{font-size:3rem; font-weight:300; font-variant-numeric:tabular-nums}
   .sk-yboard .sk-mo{opacity:var(--sk-mv)}
+  .sk-yboard .sk-dd{opacity:var(--sk-dv)}
   .sk-ev .sk-clock, .sk-era .sk-ymh{position:absolute; width:1px; height:1px; padding:0; margin:0; border:0; overflow:hidden; clip-path:inset(50%)}
-  .sk-sk1{view-timeline:--sk1 block} .sk-sk2{view-timeline:--sk2 block} .sk-sk3{view-timeline:--sk3 block} .sk-sk4{view-timeline:--sk4 block} .sk-sk5{view-timeline:--sk5 block} .sk-sk6{view-timeline:--sk6 block} .sk-sk7{view-timeline:--sk7 block} .sk-sk8{view-timeline:--sk8 block} .sk-ya1{view-timeline:--ya1 block} .sk-ya2{view-timeline:--ya2 block} .sk-ya3{view-timeline:--ya3 block} .sk-yb1{view-timeline:--yb1 block} .sk-yb2{view-timeline:--yb2 block} .sk-yb3{view-timeline:--yb3 block}
-  .sk-b17{--sk-ht:0; --sk-ho:9; --sk-mh:0; --sk-ml:0; --sk-et:0; --sk-eo:0;
-    animation:sk-to-sk1 1ms linear forwards, sk-to-sk2 1ms linear forwards, sk-to-sk3 1ms linear forwards, sk-to-sk4 1ms linear forwards, sk-to-sk5 1ms linear forwards;
-    animation-timeline:--sk1, --sk2, --sk3, --sk4, --sk5; animation-range:cover 62vh cover 63vh}
-  @keyframes sk-to-sk1{from,to{--sk-ht:0; --sk-ho:9; --sk-mh:1; --sk-ml:7; --sk-et:0; --sk-eo:0}}
-  @keyframes sk-to-sk2{from,to{--sk-ht:0; --sk-ho:9; --sk-mh:3; --sk-ml:6; --sk-et:0; --sk-eo:0}}
-  @keyframes sk-to-sk3{from,to{--sk-ht:1; --sk-ho:3; --sk-mh:1; --sk-ml:0; --sk-et:0; --sk-eo:3}}
-  @keyframes sk-to-sk4{from,to{--sk-ht:2; --sk-ho:0; --sk-mh:0; --sk-ml:0; --sk-et:1; --sk-eo:0}}
-  @keyframes sk-to-sk5{from,to{--sk-ht:2; --sk-ho:3; --sk-mh:0; --sk-ml:5; --sk-et:1; --sk-eo:3}}
-  .sk-b18{--sk-ht:0; --sk-ho:0; --sk-mh:0; --sk-ml:0; --sk-et:1; --sk-eo:4;
-    animation:sk-to-sk6 1ms linear forwards;
-    animation-timeline:--sk6; animation-range:cover 62vh cover 63vh}
-  @keyframes sk-to-sk6{from,to{--sk-ht:1; --sk-ho:0; --sk-mh:0; --sk-ml:0; --sk-et:2; --sk-eo:4}}
-  .sk-b19{--sk-ht:0; --sk-ho:0; --sk-mh:0; --sk-ml:0; --sk-et:3; --sk-eo:8;
-    animation:sk-to-sk7 1ms linear forwards, sk-to-sk8 1ms linear forwards;
-    animation-timeline:--sk7, --sk8; animation-range:cover 62vh cover 63vh}
-  @keyframes sk-to-sk7{from,to{--sk-ht:1; --sk-ho:1; --sk-mh:0; --sk-ml:0; --sk-et:4; --sk-eo:9}}
-  @keyframes sk-to-sk8{from,to{--sk-ht:2; --sk-ho:3; --sk-mh:3; --sk-ml:0; --sk-et:6; --sk-eo:2}}
-  .sk-bya{--sk-y1:1; --sk-y2:9; --sk-y3:9; --sk-y4:8; --sk-m1:0; --sk-m2:7; --sk-mv:1;
-    animation:sk-to-ya1 1ms linear forwards, sk-to-ya2 1ms linear forwards, sk-to-ya3 1ms linear forwards;
-    animation-timeline:--ya1, --ya2, --ya3; animation-range:cover 62vh cover 63vh}
-  @keyframes sk-to-ya1{from,to{--sk-y1:1; --sk-y2:9; --sk-y3:9; --sk-y4:8; --sk-m1:0; --sk-m2:7; --sk-mv:1}}
-  @keyframes sk-to-ya2{from,to{--sk-y1:2; --sk-y2:0; --sk-y3:0; --sk-y4:1; --sk-m1:1; --sk-m2:1; --sk-mv:1}}
-  @keyframes sk-to-ya3{from,to{--sk-y1:2; --sk-y2:0; --sk-y3:1; --sk-y4:7; --sk-m1:1; --sk-m2:2; --sk-mv:1}}
-  .sk-byb{--sk-y1:2; --sk-y2:0; --sk-y3:1; --sk-y4:7; --sk-m1:1; --sk-m2:2; --sk-mv:1;
-    animation:sk-to-yb1 1ms linear forwards, sk-to-yb2 1ms linear forwards, sk-to-yb3 1ms linear forwards;
-    animation-timeline:--yb1, --yb2, --yb3; animation-range:cover 62vh cover 63vh}
-  @keyframes sk-to-yb1{from,to{--sk-y1:2; --sk-y2:0; --sk-y3:1; --sk-y4:7; --sk-m1:1; --sk-m2:2; --sk-mv:1}}
-  @keyframes sk-to-yb2{from,to{--sk-y1:2; --sk-y2:0; --sk-y3:1; --sk-y4:8; --sk-m1:0; --sk-m2:1; --sk-mv:1}}
-  @keyframes sk-to-yb3{from,to{--sk-y1:2; --sk-y2:0; --sk-y3:1; --sk-y4:9; --sk-m1:0; --sk-m2:0; --sk-mv:0}}
   @media (min-width:1000px){
     .sk-chap{display:grid; grid-template-columns:18rem minmax(0,1fr); align-content:start}
     .sk-chap > .sk-board{display:block; grid-column:1; grid-row:1 / span 20; align-self:start; padding:30vh 0 2rem 2.5rem; background:none}
@@ -305,6 +297,44 @@ body{overflow-x:clip}
     .sk-clk{font-size:5.5rem; margin:.5rem 0}
   }
 }
+/* BOARDS:BEGIN（boards.py が書く。手で直さない） */
+.sk-d:after{content:"0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9"}
+@supports (animation-timeline:view()) and (timeline-scope:--a){
+  .sk-chap, .sk-hist{timeline-scope:--sk1, --sk2, --sk3, --sk4, --sk5, --sk6, --sk7, --sk8, --ya1, --ya2, --ya3, --ya4, --ya5, --yb1, --yb2, --yb3}
+  .sk-sk1{view-timeline:--sk1 block} .sk-sk2{view-timeline:--sk2 block} .sk-sk3{view-timeline:--sk3 block} .sk-sk4{view-timeline:--sk4 block} .sk-sk5{view-timeline:--sk5 block} .sk-sk6{view-timeline:--sk6 block} .sk-sk7{view-timeline:--sk7 block} .sk-sk8{view-timeline:--sk8 block} .sk-ya1{view-timeline:--ya1 block} .sk-ya2{view-timeline:--ya2 block} .sk-ya3{view-timeline:--ya3 block} .sk-ya4{view-timeline:--ya4 block} .sk-ya5{view-timeline:--ya5 block} .sk-yb1{view-timeline:--yb1 block} .sk-yb2{view-timeline:--yb2 block} .sk-yb3{view-timeline:--yb3 block}
+  .sk-b17{--sk-ht:0; --sk-ho:9; --sk-mh:0; --sk-ml:0; --sk-et:0; --sk-eo:0; --sk-etv:0;
+    animation:sk-to-sk1 1ms linear forwards, sk-to-sk2 1ms linear forwards, sk-to-sk3 1ms linear forwards, sk-to-sk4 1ms linear forwards, sk-to-sk5 1ms linear forwards;
+    animation-timeline:--sk1, --sk2, --sk3, --sk4, --sk5; animation-range:cover 62vh cover 63vh}
+  @keyframes sk-to-sk1{from,to{--sk-ht:0; --sk-ho:9; --sk-mh:1; --sk-ml:7; --sk-et:0; --sk-eo:0; --sk-etv:0}}
+  @keyframes sk-to-sk2{from,to{--sk-ht:0; --sk-ho:9; --sk-mh:3; --sk-ml:16; --sk-et:0; --sk-eo:0; --sk-etv:0}}
+  @keyframes sk-to-sk3{from,to{--sk-ht:1; --sk-ho:13; --sk-mh:11; --sk-ml:20; --sk-et:0; --sk-eo:3; --sk-etv:0}}
+  @keyframes sk-to-sk4{from,to{--sk-ht:2; --sk-ho:20; --sk-mh:20; --sk-ml:20; --sk-et:1; --sk-eo:10; --sk-etv:1}}
+  @keyframes sk-to-sk5{from,to{--sk-ht:2; --sk-ho:23; --sk-mh:20; --sk-ml:25; --sk-et:1; --sk-eo:13; --sk-etv:1}}
+  .sk-b18{--sk-ht:0; --sk-ho:0; --sk-mh:0; --sk-ml:0; --sk-et:1; --sk-eo:4; --sk-etv:1;
+    animation:sk-to-sk6 1ms linear forwards;
+    animation-timeline:--sk6; animation-range:cover 62vh cover 63vh}
+  @keyframes sk-to-sk6{from,to{--sk-ht:1; --sk-ho:0; --sk-mh:0; --sk-ml:0; --sk-et:2; --sk-eo:4; --sk-etv:1}}
+  .sk-b19{--sk-ht:0; --sk-ho:0; --sk-mh:0; --sk-ml:0; --sk-et:3; --sk-eo:8; --sk-etv:1;
+    animation:sk-to-sk7 1ms linear forwards, sk-to-sk8 1ms linear forwards;
+    animation-timeline:--sk7, --sk8; animation-range:cover 62vh cover 63vh}
+  @keyframes sk-to-sk7{from,to{--sk-ht:1; --sk-ho:1; --sk-mh:0; --sk-ml:0; --sk-et:4; --sk-eo:9; --sk-etv:1}}
+  @keyframes sk-to-sk8{from,to{--sk-ht:2; --sk-ho:3; --sk-mh:3; --sk-ml:0; --sk-et:6; --sk-eo:12; --sk-etv:1}}
+  .sk-bya{--sk-y1:1; --sk-y2:8; --sk-y3:6; --sk-y4:8; --sk-m1:1; --sk-m2:1; --sk-da:2; --sk-db:3; --sk-mv:1; --sk-dv:1; --sk-m1v:1; --sk-dav:1;
+    animation:sk-to-ya1 1ms linear forwards, sk-to-ya2 1ms linear forwards, sk-to-ya3 1ms linear forwards, sk-to-ya4 1ms linear forwards, sk-to-ya5 1ms linear forwards;
+    animation-timeline:--ya1, --ya2, --ya3, --ya4, --ya5; animation-range:cover 62vh cover 63vh}
+  @keyframes sk-to-ya1{from,to{--sk-y1:1; --sk-y2:8; --sk-y3:6; --sk-y4:8; --sk-m1:1; --sk-m2:1; --sk-da:2; --sk-db:3; --sk-mv:1; --sk-dv:1; --sk-m1v:1; --sk-dav:1}}
+  @keyframes sk-to-ya2{from,to{--sk-y1:1; --sk-y2:9; --sk-y3:14; --sk-y4:15; --sk-m1:1; --sk-m2:1; --sk-da:2; --sk-db:3; --sk-mv:0; --sk-dv:0; --sk-m1v:0; --sk-dav:0}}
+  @keyframes sk-to-ya3{from,to{--sk-y1:1; --sk-y2:9; --sk-y3:19; --sk-y4:18; --sk-m1:1; --sk-m2:1; --sk-da:2; --sk-db:3; --sk-mv:0; --sk-dv:0; --sk-m1v:0; --sk-dav:0}}
+  @keyframes sk-to-ya4{from,to{--sk-y1:2; --sk-y2:10; --sk-y3:20; --sk-y4:21; --sk-m1:1; --sk-m2:1; --sk-da:2; --sk-db:3; --sk-mv:1; --sk-dv:0; --sk-m1v:1; --sk-dav:0}}
+  @keyframes sk-to-ya5{from,to{--sk-y1:2; --sk-y2:10; --sk-y3:21; --sk-y4:27; --sk-m1:1; --sk-m2:2; --sk-da:2; --sk-db:3; --sk-mv:1; --sk-dv:0; --sk-m1v:1; --sk-dav:0}}
+  .sk-byb{--sk-y1:2; --sk-y2:0; --sk-y3:1; --sk-y4:7; --sk-m1:1; --sk-m2:2; --sk-da:0; --sk-db:0; --sk-mv:1; --sk-dv:0; --sk-m1v:1; --sk-dav:0;
+    animation:sk-to-yb1 1ms linear forwards, sk-to-yb2 1ms linear forwards, sk-to-yb3 1ms linear forwards;
+    animation-timeline:--yb1, --yb2, --yb3; animation-range:cover 62vh cover 63vh}
+  @keyframes sk-to-yb1{from,to{--sk-y1:2; --sk-y2:0; --sk-y3:1; --sk-y4:7; --sk-m1:1; --sk-m2:2; --sk-da:0; --sk-db:0; --sk-mv:1; --sk-dv:0; --sk-m1v:1; --sk-dav:0}}
+  @keyframes sk-to-yb2{from,to{--sk-y1:2; --sk-y2:0; --sk-y3:1; --sk-y4:8; --sk-m1:10; --sk-m2:11; --sk-da:0; --sk-db:0; --sk-mv:1; --sk-dv:0; --sk-m1v:0; --sk-dav:0}}
+  @keyframes sk-to-yb3{from,to{--sk-y1:2; --sk-y2:0; --sk-y3:1; --sk-y4:9; --sk-m1:10; --sk-m2:11; --sk-da:0; --sk-db:0; --sk-mv:0; --sk-dv:0; --sk-m1v:0; --sk-dav:0}}
+}
+/* BOARDS:END */
 [[/module]]
 
 [[div class="sk"]]
@@ -318,11 +348,32 @@ body{overflow-x:clip}
 事変30年　情報公開で判明した新事実
 [[/div]]
 [[div class="sk-title"]]
-制憲権を巡る
-[[span class="sk-black"]]六二[[/span]]時間
+東京事変
 [[/div]]
 [[div class="sk-span"]]
-2017.12.17　▼
+[[div class="sk-sub2"]]
+-制種権闘争2017-
+[[/div]]
+[[div class="sk-sub3"]]
+制憲権を巡る[[span class="sk-black"]]六二[[/span]]時間　▼
+[[/div]]
+[[/div]]
+[[/div]]
+
+[[div class="sk-day sk-prologue"]]
+[[div class="sk-day-in"]]
+[[div class="sk-year"]]
+2017年12月17日
+[[/div]]
+[[div class="sk-prtime"]]
+午前[[span class="sk-r sk-n19"]]9[[/span]]時[[span class="sk-r sk-n11"]]1[[/span]][[span class="sk-r sk-n15"]]5[[/span]]分[[span class="sk-r sk-n13"]]3[[/span]]秒。
+[[/div]]
+[[div class="sk-prname"]]
+【災害の名前】発生。
+[[/div]]
+[[div class="sk-prsub"]]
+首都・東京は瞬く間に崩壊し、日本は国家存続の危機を迎えた。
+[[/div]]
 [[/div]]
 [[/div]]
 
@@ -335,24 +386,63 @@ body{overflow-x:clip}
 [[/div]]
 [[/div]]
 
-[[div class="sk-hist"]]
-[[div class="sk-histtitle"]]
-ここに至るまで
+[[div class="sk-chapter"]]
+[[div class="sk-chapno"]]
+第１章
 [[/div]]
+[[div class="sk-chapname"]]
+超常の帷
+[[/div]]
+[[/div]]
+
+[[div class="sk-hist"]]
 [[div class="sk-board sk-yboard sk-bya"]]
 [[span class="sk-y"]][[span class="sk-d sk-y1"]]@@ @@[[/span]][[span class="sk-d sk-y2"]]@@ @@[[/span]][[span class="sk-d sk-y3"]]@@ @@[[/span]][[span class="sk-d sk-y4"]]@@ @@[[/span]]年[[/span]]
 [[span class="sk-mo"]][[span class="sk-d sk-m1"]]@@ @@[[/span]][[span class="sk-d sk-m2"]]@@ @@[[/span]]月[[/span]]
+[[span class="sk-dd"]][[span class="sk-d sk-da"]]@@ @@[[/span]][[span class="sk-d sk-db"]]@@ @@[[/span]]日[[/span]]
 [[/div]]
 [[div class="sk-era sk-ya1"]]
 [[div class="sk-ymh"]]
-[[span class="sk-y"]]1998年[[/span]]
-[[span class="sk-mo"]]7月[[/span]]
+[[span class="sk-y"]]1868年[[/span]]
+[[span class="sk-mo"]]11月23日[[/span]]
 [[/div]]
 [[div class="sk-erabody"]]
-ポーランドに巨大な神格実体が現れ、ヴェール政策が崩れる。異常は公然の事実になった。
+[[div class="sk-h"]]
+「超自然現象条約」の締結
+[[/div]]
+
+第六次オカルト大戦によって疲弊した欧米列強政府やオカルト組織は、「異常」の正式な定義を策定し、「合意の取れた現実」を「正常性」として一般社会から隠匿することを決定した。
+以降SCP財団をはじめとする正常性維持組織が続々誕生した。
 [[/div]]
 [[/div]]
 [[div class="sk-era sk-ya2"]]
+[[div class="sk-ymh"]]
+[[span class="sk-y"]]1945年[[/span]]
+[[/div]]
+[[div class="sk-erabody"]]
+[[div class="sk-h"]]
+2つの双頭と壁
+[[/div]]
+
+第二次世界大戦、そして第七次オカルト大戦によって国際秩序は再編された。
+連合国によって国際連合が設立されると、連合国オカルトイニシアチブを前身とする付随機関・世界オカルト連合が設立された。
+
+東西対立が
+
+[[span class="sk-blank"]]（以下、未記入）[[/span]]
+[[/div]]
+[[/div]]
+[[div class="sk-era sk-ya3"]]
+[[div class="sk-ymh"]]
+[[span class="sk-y"]]1998年[[/span]]
+[[/div]]
+[[div class="sk-erabody"]]
+ポーランドに巨大な神格実体が現れ、ヴェール政策が崩れる。異常は公然の事実になった。
+
+[[span class="sk-blank"]]（仮の本文）[[/span]]
+[[/div]]
+[[/div]]
+[[div class="sk-era sk-ya4"]]
 [[div class="sk-ymh"]]
 [[span class="sk-y"]]2001年[[/span]]
 [[span class="sk-mo"]]11月[[/span]]
@@ -361,7 +451,7 @@ body{overflow-x:clip}
 ニューヨーク協定議定書が締結される。超常の問題が、国際的な取り決めの対象になった。
 [[/div]]
 [[/div]]
-[[div class="sk-era sk-ya3"]]
+[[div class="sk-era sk-ya5"]]
 [[div class="sk-ymh"]]
 [[span class="sk-y"]]2017年[[/span]]
 [[span class="sk-mo"]]12月[[/span]]
