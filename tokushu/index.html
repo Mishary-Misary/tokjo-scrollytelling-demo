@@ -20,7 +20,7 @@ body{overflow-x:clip}
 
 .sk{--sk-bg:#0d0d0f; --sk-fg:#e9e6df; --sk-dim:#8f8a80; --sk-red:#b3362b;
   --sk-serif:"Shippori Mincho","Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
-  background:var(--sk-bg); color:var(--sk-fg); font-family:var(--sk-serif); line-height:2.1; letter-spacing:.04em}
+  background:var(--sk-bg); color:var(--sk-fg); font-family:var(--sk-serif); font-size:1rem; line-height:2.1; letter-spacing:.04em}
 .sk p{margin:0; padding:0; line-height:inherit}
 #page-content .sk div{box-sizing:border-box}
 
@@ -50,6 +50,19 @@ body{overflow-x:clip}
 #page-content .sk-lead{max-width:34rem}
 .sk-lead p{margin:0 0 2.2rem}
 .sk-note{font-size:.8rem; color:var(--sk-dim); border:1px solid #333; padding:.5rem .8rem; line-height:1.8}
+
+/* 年表：年を大きく、月を小さく。次の見出しに押し出されるまで上に残る */
+.sk-hist{max-width:36rem; margin:0 auto; padding:2rem 1.5rem 5rem}
+#page-content .sk-hist{max-width:36rem}
+.sk-histtitle{font-size:.85rem; letter-spacing:.4em; color:var(--sk-dim); margin-bottom:2rem}
+.sk-era{padding:0 0 22vh}
+.sk-ymh{position:sticky; top:0; z-index:5; display:flex; align-items:baseline; column-gap:.6rem; line-height:1.2;
+  padding:.8rem 0 .6rem; background:var(--sk-bg); border-bottom:1px solid #444}
+.sk-ymh p{display:contents}
+.sk-ymh br{display:none}
+.sk-y{font-size:3.6rem; font-weight:300; font-variant-numeric:tabular-nums}
+.sk-mo{font-size:1.15rem; color:var(--sk-red); font-weight:600}
+.sk-era .sk-erabody{padding-top:1.5rem}
 
 /* 日付扉 */
 .sk-day{position:relative; overflow-x:clip}
@@ -98,11 +111,15 @@ body{overflow-x:clip}
 .sk-wave{height:44px; margin:1rem 0 2rem; font-size:0;
   background:repeating-linear-gradient(90deg, var(--sk-fg) 0 2px, transparent 2px 5px);
   clip-path:polygon(0 45%,4% 30%,7% 48%,11% 8%,14% 40%,19% 22%,23% 46%,29% 44%,33% 0,37% 35%,42% 18%,47% 47%,55% 48%,58% 12%,63% 38%,68% 5%,72% 42%,79% 26%,84% 47%,90% 34%,95% 46%,100% 45%,100% 55%,95% 54%,90% 66%,84% 53%,79% 74%,72% 58%,68% 95%,63% 62%,58% 88%,55% 52%,47% 53%,42% 82%,37% 65%,33% 100%,29% 56%,23% 54%,19% 78%,14% 60%,11% 92%,7% 52%,4% 70%,0 55%)}
-.sk-line{margin:0 0 1.6rem; display:grid; grid-template-columns:4.2rem minmax(0,1fr); column-gap:.8rem}
+.sk-line{margin:0 0 1.8rem; display:grid; grid-template-columns:2.8rem minmax(0,1fr); column-gap:.9rem; align-content:start}
 .sk-line p{display:contents}
 .sk-line br{display:none}
-.sk-who{font-size:.8rem; color:var(--sk-dim); line-height:2.7; text-align:right}
-.sk-say{font-size:1.15rem}
+.sk-face{grid-column:1; grid-row:1 / span 2; width:2.8rem; height:2.8rem; border-radius:50%; display:grid; place-content:center;
+  background:#3b414d; color:#fff; font-size:1.05rem; line-height:1}
+.sk-face-b{background:#6a3a34}
+.sk-face-c{background:#3d5347}
+.sk-who{grid-column:2; font-size:.75rem; color:var(--sk-dim); line-height:1.6}
+.sk-say{grid-column:2; font-size:1.15rem; line-height:1.9}
 .sk-sil{display:block; text-align:center; color:var(--sk-dim); font-size:.8rem; letter-spacing:.3em; margin:2.5rem 0}
 
 /* 開示文書 */
@@ -168,7 +185,7 @@ body{overflow-x:clip}
   @keyframes sk-grow{from{scale:0 1} to{scale:1 1}}
 
   /* 本文：下から現れる */
-  .sk-lead p, .sk-body p{animation:sk-up linear both; animation-timeline:view(); animation-range:entry 0% cover 28%}
+  .sk-lead p, .sk-body p, .sk-erabody p{animation:sk-up linear both; animation-timeline:view(); animation-range:entry 0% cover 28%}
   .sk-src{animation:sk-up linear both; animation-timeline:view(); animation-range:entry 0% entry 100%}
   @keyframes sk-up{from{opacity:0; translate:0 2.5rem}}
 
@@ -243,6 +260,38 @@ body{overflow-x:clip}
 <p>これは演出確認用の見本です。本文、人物、音声、文書はすべて仮のもので、実在の媒体や人物とは関係ありません。</p>
 </div>
 </div>
+<div class="sk-hist">
+<div class="sk-histtitle">
+<p>ここに至るまで</p>
+</div>
+<div class="sk-era">
+<div class="sk-ymh">
+<p><span class="sk-y">1998年</span><br />
+<span class="sk-mo">7月</span></p>
+</div>
+<div class="sk-erabody">
+<p>ヴェールが崩れ、異常は公然の事実になった。各国は、非常時の権限を誰が持つのかという問いを抱えることになる。（仮の本文）</p>
+</div>
+</div>
+<div class="sk-era">
+<div class="sk-ymh">
+<p><span class="sk-y">2001年</span><br />
+<span class="sk-mo">11月</span></p>
+</div>
+<div class="sk-erabody">
+<p>超常の問題を扱う国際的な取り決めが結ばれる。有事の条項は、当時ほとんど注目されなかった。（仮の本文）</p>
+</div>
+</div>
+<div class="sk-era">
+<div class="sk-ymh">
+<p><span class="sk-y">2017年</span><br />
+<span class="sk-mo">12月</span></p>
+</div>
+<div class="sk-erabody">
+<p>会期末を迎えた国会は、日曜日に採決を控えていた。（仮の本文）</p>
+</div>
+</div>
+</div>
 <div class="sk-day">
 <div class="sk-day-in">
 <div class="sk-year">
@@ -289,18 +338,21 @@ body{overflow-x:clip}
 <p>&nbsp;</p>
 </div>
 <div class="sk-line">
-<p><span class="sk-who">補佐官</span><br />
+<p><span class="sk-face sk-face-b">補</span><br />
+<span class="sk-who">補佐官</span><br />
 <span class="sk-say">総理、これは地震ではありません。</span></p>
 </div>
 <div class="sk-line">
-<p><span class="sk-who">首相</span><br />
+<p><span class="sk-face">首</span><br />
+<span class="sk-who">首相</span><br />
 <span class="sk-say">では、何だ。</span></p>
 </div>
 <div class="sk-sil">
 <p>（約11秒の沈黙）</p>
 </div>
 <div class="sk-line">
-<p><span class="sk-who">補佐官</span><br />
+<p><span class="sk-face sk-face-b">補</span><br />
+<span class="sk-who">補佐官</span><br />
 <span class="sk-say">分かりません。分からないまま、動く必要があります。</span></p>
 </div>
 </div>
@@ -389,18 +441,21 @@ body{overflow-x:clip}
 <p>&nbsp;</p>
 </div>
 <div class="sk-line">
-<p><span class="sk-who">顧問</span><br />
+<p><span class="sk-face sk-face-c">顧</span><br />
+<span class="sk-who">顧問</span><br />
 <span class="sk-say">臨時の代理を、あなたにお願いしたい。</span></p>
 </div>
 <div class="sk-line">
-<p><span class="sk-who">補佐官</span><br />
+<p><span class="sk-face sk-face-b">補</span><br />
+<span class="sk-who">補佐官</span><br />
 <span class="sk-say">法律のどこに、そう書いてありますか。</span></p>
 </div>
 <div class="sk-sil">
 <p>（聞き取れず）</p>
 </div>
 <div class="sk-line">
-<p><span class="sk-who">補佐官</span><br />
+<p><span class="sk-face sk-face-b">補</span><br />
+<span class="sk-who">補佐官</span><br />
 <span class="sk-say">分かりました。書いていないと知ったうえで、引き受けます。</span></p>
 </div>
 </div>
