@@ -13,10 +13,6 @@ body{overflow-x:clip}
 </style>
 <style>
 /* ===== 1. 土台（この見た目が、動かない環境での完成形） ===== */
-@property --sk-t{syntax:'<integer>'; inherits:true; initial-value:0}
-@property --sk-h{syntax:'<integer>'; inherits:false; initial-value:0}
-@property --sk-m{syntax:'<integer>'; inherits:false; initial-value:0}
-@property --sk-e{syntax:'<integer>'; inherits:false; initial-value:0}
 
 .sk{--sk-bg:#0d0d0f; --sk-fg:#e9e6df; --sk-dim:#8f8a80; --sk-red:#b3362b;
   --sk-serif:"Shippori Mincho","Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
@@ -93,16 +89,6 @@ body{overflow-x:clip}
 #page-content .sk-body{max-width:34rem}
 .sk-body p{margin:0 0 2rem}
 .sk-h{font-size:1.5rem; font-weight:600; line-height:1.7; margin:0 0 2rem}
-
-/* 各時刻：a=直前の時刻、b=この区画の時刻（0時からの分）、d=12/17からの経過日×1440 */
-.sk-k1{--sk-a:540; --sk-b:557; --sk-d:0}
-.sk-k2{--sk-a:557; --sk-b:576; --sk-d:0}
-.sk-k3{--sk-a:576; --sk-b:790; --sk-d:0}
-.sk-k4{--sk-a:790; --sk-b:1200; --sk-d:0}
-.sk-k5{--sk-a:1200; --sk-b:1385; --sk-d:0}
-.sk-k6{--sk-a:0; --sk-b:600; --sk-d:1440}
-.sk-k7{--sk-a:0; --sk-b:660; --sk-d:2880}
-.sk-k8{--sk-a:660; --sk-b:1410; --sk-d:2880}
 
 /* 音声記録 */
 .sk-tape{max-width:36rem; margin:1rem auto 3rem; padding:1.5rem 1.25rem; border-block:1px solid #3a3a40}
@@ -223,19 +209,6 @@ body{overflow-x:clip}
   @keyframes sk-roll{from{translate:0 0}}
   .sk-week, .sk-sub{animation:sk-up linear both; animation-timeline:--skday; animation-range:contain 30% contain 55%}
 
-  /* 時計：区画に入ると、直前の時刻から進む */
-  .sk-ev{view-timeline:--skev block}
-  .sk-clock{animation:sk-tick linear both; animation-timeline:--skev; animation-range:cover 30vh cover 85vh}
-  @keyframes sk-tick{from{--sk-t:var(--sk-a)} to{--sk-t:var(--sk-b)}}
-  .sk-clock{--sk-t:var(--sk-b)}
-  .sk-time, .sk-el{font-size:0}
-  .sk-time:before{--sk-h:calc((var(--sk-t) - 30) / 60); --sk-m:calc(var(--sk-t) - var(--sk-h) * 60);
-    counter-reset:skh var(--sk-h) skm var(--sk-m);
-    content:counter(skh, decimal-leading-zero) ":" counter(skm, decimal-leading-zero); font-size:3rem}
-  .sk-el:before{--sk-e:calc((var(--sk-t) + var(--sk-d) - 587) / 60);
-    counter-reset:ske var(--sk-e); content:"発生から " counter(ske) " 時間"; font-size:.75rem}
-  @media (min-width:1000px){ .sk-time:before{font-size:5.5rem} }
-
   /* 音声：再生するように波形が伸び、発言が浮かぶ */
   .sk-wave{animation:sk-play linear both; animation-timeline:view(); animation-range:cover 10% cover 60%}
   @keyframes sk-play{from{background-size:0 100%; background-repeat:no-repeat; opacity:.3} to{opacity:1}}
@@ -260,6 +233,79 @@ body{overflow-x:clip}
   .sk-quote, .sk-final{animation:sk-focus linear both; animation-timeline:view(); animation-range:entry 20% cover 45%}
   @keyframes sk-focus{from{opacity:0; letter-spacing:.5em; filter:blur(8px)}}
 }}
+
+/* 固定の日付板：章の中では同じ場所に留まり、変わる桁だけが回る。
+   時刻を直すときは下の @keyframes sk-to-◯ の数字を直す（ht ho＝時、mh ml＝分、et eo＝経過時間） */
+.sk-board{display:none}
+.sk-board p{display:contents}
+.sk-board br{display:none}
+.sk-d{display:inline-block; position:relative; width:.6em; height:1.1em; line-height:1.1em; overflow:clip; vertical-align:top}
+.sk-d:after{content:"0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9"; white-space:pre; position:absolute; left:0; top:0;
+  width:100%; text-align:center; translate:0 calc(var(--sk-n, 0) * -1.1em)}
+.sk-ht{--sk-n:var(--sk-ht)}
+.sk-ho{--sk-n:var(--sk-ho)}
+.sk-mh{--sk-n:var(--sk-mh)}
+.sk-ml{--sk-n:var(--sk-ml)}
+.sk-et{--sk-n:var(--sk-et)}
+.sk-eo{--sk-n:var(--sk-eo)}
+.sk-y1{--sk-n:var(--sk-y1)}
+.sk-y2{--sk-n:var(--sk-y2)}
+.sk-y3{--sk-n:var(--sk-y3)}
+.sk-y4{--sk-n:var(--sk-y4)}
+.sk-m1{--sk-n:var(--sk-m1)}
+.sk-m2{--sk-n:var(--sk-m2)}
+.sk-et{opacity:var(--sk-et)}
+.sk-m1{opacity:var(--sk-m1)}
+@media (prefers-reduced-motion:no-preference){
+  .sk-d:after{transition:translate .8s cubic-bezier(.3,.8,.25,1)}
+}
+@supports (animation-timeline:view()) and (timeline-scope:--a){
+  .sk-chap, .sk-hist{timeline-scope:--sk1, --sk2, --sk3, --sk4, --sk5, --sk6, --sk7, --sk8, --ya1, --ya2, --ya3, --yb1, --yb2, --yb3}
+  .sk-board{display:flex; position:sticky; top:0; z-index:6; align-items:baseline; flex-wrap:wrap; column-gap:1rem; line-height:1.2}
+  .sk-tboard{padding:.7rem 1.25rem 1.2rem; background:linear-gradient(rgb(13 13 15/.97) 75%, rgb(13 13 15/0))}
+  .sk-yboard{padding:.8rem 0 .6rem; background:var(--sk-bg); border-bottom:1px solid #444}
+  .sk-clk{font-size:3rem; font-weight:300; font-variant-numeric:tabular-nums}
+  .sk-yboard .sk-mo{opacity:var(--sk-mv)}
+  .sk-ev .sk-clock, .sk-era .sk-ymh{position:absolute; width:1px; height:1px; padding:0; margin:0; border:0; overflow:hidden; clip-path:inset(50%)}
+  .sk-sk1{view-timeline:--sk1 block} .sk-sk2{view-timeline:--sk2 block} .sk-sk3{view-timeline:--sk3 block} .sk-sk4{view-timeline:--sk4 block} .sk-sk5{view-timeline:--sk5 block} .sk-sk6{view-timeline:--sk6 block} .sk-sk7{view-timeline:--sk7 block} .sk-sk8{view-timeline:--sk8 block} .sk-ya1{view-timeline:--ya1 block} .sk-ya2{view-timeline:--ya2 block} .sk-ya3{view-timeline:--ya3 block} .sk-yb1{view-timeline:--yb1 block} .sk-yb2{view-timeline:--yb2 block} .sk-yb3{view-timeline:--yb3 block}
+  .sk-b17{--sk-ht:0; --sk-ho:9; --sk-mh:0; --sk-ml:0; --sk-et:0; --sk-eo:0;
+    animation:sk-to-sk1 1ms linear forwards, sk-to-sk2 1ms linear forwards, sk-to-sk3 1ms linear forwards, sk-to-sk4 1ms linear forwards, sk-to-sk5 1ms linear forwards;
+    animation-timeline:--sk1, --sk2, --sk3, --sk4, --sk5; animation-range:cover 62vh cover 63vh}
+  @keyframes sk-to-sk1{from,to{--sk-ht:0; --sk-ho:9; --sk-mh:1; --sk-ml:7; --sk-et:0; --sk-eo:0}}
+  @keyframes sk-to-sk2{from,to{--sk-ht:0; --sk-ho:9; --sk-mh:3; --sk-ml:6; --sk-et:0; --sk-eo:0}}
+  @keyframes sk-to-sk3{from,to{--sk-ht:1; --sk-ho:3; --sk-mh:1; --sk-ml:0; --sk-et:0; --sk-eo:3}}
+  @keyframes sk-to-sk4{from,to{--sk-ht:2; --sk-ho:0; --sk-mh:0; --sk-ml:0; --sk-et:1; --sk-eo:0}}
+  @keyframes sk-to-sk5{from,to{--sk-ht:2; --sk-ho:3; --sk-mh:0; --sk-ml:5; --sk-et:1; --sk-eo:3}}
+  .sk-b18{--sk-ht:0; --sk-ho:0; --sk-mh:0; --sk-ml:0; --sk-et:1; --sk-eo:4;
+    animation:sk-to-sk6 1ms linear forwards;
+    animation-timeline:--sk6; animation-range:cover 62vh cover 63vh}
+  @keyframes sk-to-sk6{from,to{--sk-ht:1; --sk-ho:0; --sk-mh:0; --sk-ml:0; --sk-et:2; --sk-eo:4}}
+  .sk-b19{--sk-ht:0; --sk-ho:0; --sk-mh:0; --sk-ml:0; --sk-et:3; --sk-eo:8;
+    animation:sk-to-sk7 1ms linear forwards, sk-to-sk8 1ms linear forwards;
+    animation-timeline:--sk7, --sk8; animation-range:cover 62vh cover 63vh}
+  @keyframes sk-to-sk7{from,to{--sk-ht:1; --sk-ho:1; --sk-mh:0; --sk-ml:0; --sk-et:4; --sk-eo:9}}
+  @keyframes sk-to-sk8{from,to{--sk-ht:2; --sk-ho:3; --sk-mh:3; --sk-ml:0; --sk-et:6; --sk-eo:2}}
+  .sk-bya{--sk-y1:1; --sk-y2:9; --sk-y3:9; --sk-y4:8; --sk-m1:0; --sk-m2:7; --sk-mv:1;
+    animation:sk-to-ya1 1ms linear forwards, sk-to-ya2 1ms linear forwards, sk-to-ya3 1ms linear forwards;
+    animation-timeline:--ya1, --ya2, --ya3; animation-range:cover 62vh cover 63vh}
+  @keyframes sk-to-ya1{from,to{--sk-y1:1; --sk-y2:9; --sk-y3:9; --sk-y4:8; --sk-m1:0; --sk-m2:7; --sk-mv:1}}
+  @keyframes sk-to-ya2{from,to{--sk-y1:2; --sk-y2:0; --sk-y3:0; --sk-y4:1; --sk-m1:1; --sk-m2:1; --sk-mv:1}}
+  @keyframes sk-to-ya3{from,to{--sk-y1:2; --sk-y2:0; --sk-y3:1; --sk-y4:7; --sk-m1:1; --sk-m2:2; --sk-mv:1}}
+  .sk-byb{--sk-y1:2; --sk-y2:0; --sk-y3:1; --sk-y4:7; --sk-m1:1; --sk-m2:2; --sk-mv:1;
+    animation:sk-to-yb1 1ms linear forwards, sk-to-yb2 1ms linear forwards, sk-to-yb3 1ms linear forwards;
+    animation-timeline:--yb1, --yb2, --yb3; animation-range:cover 62vh cover 63vh}
+  @keyframes sk-to-yb1{from,to{--sk-y1:2; --sk-y2:0; --sk-y3:1; --sk-y4:7; --sk-m1:1; --sk-m2:2; --sk-mv:1}}
+  @keyframes sk-to-yb2{from,to{--sk-y1:2; --sk-y2:0; --sk-y3:1; --sk-y4:8; --sk-m1:0; --sk-m2:1; --sk-mv:1}}
+  @keyframes sk-to-yb3{from,to{--sk-y1:2; --sk-y2:0; --sk-y3:1; --sk-y4:9; --sk-m1:0; --sk-m2:0; --sk-mv:0}}
+  @media (min-width:1000px){
+    .sk-chap{display:grid; grid-template-columns:18rem minmax(0,1fr); align-content:start}
+    .sk-chap > .sk-board{display:block; grid-column:1; grid-row:1 / span 20; align-self:start; padding:30vh 0 2rem 2.5rem; background:none}
+    .sk-chap > .sk-ev{display:block; grid-column:2}
+    .sk-tboard .sk-date, .sk-tboard .sk-clk, .sk-tboard .sk-el{display:block; width:max-content}
+    .sk-tboard .sk-el{margin-left:0}
+    .sk-clk{font-size:5.5rem; margin:.5rem 0}
+  }
+}
 </style>
 </head><body>
 <div id="page-content"><div class="sk">
@@ -290,7 +336,11 @@ body{overflow-x:clip}
 <div class="sk-histtitle">
 <p>ここに至るまで</p>
 </div>
-<div class="sk-era">
+<div class="sk-board sk-yboard sk-bya">
+<p><span class="sk-y"><span class="sk-d sk-y1">&nbsp;</span><span class="sk-d sk-y2">&nbsp;</span><span class="sk-d sk-y3">&nbsp;</span><span class="sk-d sk-y4">&nbsp;</span>年</span><br />
+<span class="sk-mo"><span class="sk-d sk-m1">&nbsp;</span><span class="sk-d sk-m2">&nbsp;</span>月</span></p>
+</div>
+<div class="sk-era sk-ya1">
 <div class="sk-ymh">
 <p><span class="sk-y">1998年</span><br />
 <span class="sk-mo">7月</span></p>
@@ -299,7 +349,7 @@ body{overflow-x:clip}
 <p>ポーランドに巨大な神格実体が現れ、ヴェール政策が崩れる。異常は公然の事実になった。</p>
 </div>
 </div>
-<div class="sk-era">
+<div class="sk-era sk-ya2">
 <div class="sk-ymh">
 <p><span class="sk-y">2001年</span><br />
 <span class="sk-mo">11月</span></p>
@@ -308,7 +358,7 @@ body{overflow-x:clip}
 <p>ニューヨーク協定議定書が締結される。超常の問題が、国際的な取り決めの対象になった。</p>
 </div>
 </div>
-<div class="sk-era">
+<div class="sk-era sk-ya3">
 <div class="sk-ymh">
 <p><span class="sk-y">2017年</span><br />
 <span class="sk-mo">12月</span></p>
@@ -335,11 +385,16 @@ body{overflow-x:clip}
 </div>
 </div>
 <div class="sk-chap sk-dawn">
-<div class="sk-ev sk-k1">
+<div class="sk-board sk-tboard sk-b17">
+<p><span class="sk-date">12.17 日</span><br />
+<span class="sk-clk"><span class="sk-d sk-ht">&nbsp;</span><span class="sk-d sk-ho">&nbsp;</span>:<span class="sk-d sk-mh">&nbsp;</span><span class="sk-d sk-ml">&nbsp;</span></span><br />
+<span class="sk-el">発災から <span class="sk-d sk-et">&nbsp;</span><span class="sk-d sk-eo">&nbsp;</span> 時間経過</span></p>
+</div>
+<div class="sk-ev sk-k1 sk-sk1">
 <div class="sk-clock">
 <p><span class="sk-date">12.17 日</span><br />
 <span class="sk-time">09:17</span><br />
-<span class="sk-el">発生から 0 時間</span></p>
+<span class="sk-el">発災から 0 時間経過</span></p>
 </div>
 <div class="sk-body">
 <div class="sk-h">
@@ -349,11 +404,11 @@ body{overflow-x:clip}
 <p>10時に予定された参議院の採決は、開けないまま流れる。</p>
 </div>
 </div>
-<div class="sk-ev sk-k2">
+<div class="sk-ev sk-k2 sk-sk2">
 <div class="sk-clock">
 <p><span class="sk-date">12.17 日</span><br />
 <span class="sk-time">09:36</span><br />
-<span class="sk-el">発生から 0 時間</span></p>
+<span class="sk-el">発災から 0 時間経過</span></p>
 </div>
 <div class="sk-tape">
 <div class="sk-tapehead">
@@ -383,11 +438,11 @@ body{overflow-x:clip}
 </div>
 </div>
 </div>
-<div class="sk-ev sk-k3">
+<div class="sk-ev sk-k3 sk-sk3">
 <div class="sk-clock">
 <p><span class="sk-date">12.17 日</span><br />
 <span class="sk-time">13:10</span><br />
-<span class="sk-el">発生から 3 時間</span></p>
+<span class="sk-el">発災から 3 時間経過</span></p>
 </div>
 <div class="sk-quote">
 <p>「この電話、<br />
@@ -457,11 +512,11 @@ body{overflow-x:clip}
 </div>
 </div>
 </div>
-<div class="sk-ev sk-k4">
+<div class="sk-ev sk-k4 sk-sk4">
 <div class="sk-clock">
 <p><span class="sk-date">12.17 日</span><br />
 <span class="sk-time">20:00</span><br />
-<span class="sk-el">発生から 10 時間</span></p>
+<span class="sk-el">発災から 10 時間経過</span></p>
 </div>
 <div class="sk-body">
 <div class="sk-h">
@@ -470,11 +525,11 @@ body{overflow-x:clip}
 <p>首相は立川で本部の業務を再開する。移動の途中で行方が分からなくなった補佐官の名を、首相は自分で一覧に書き足した。</p>
 </div>
 </div>
-<div class="sk-ev sk-k5">
+<div class="sk-ev sk-k5 sk-sk5">
 <div class="sk-clock">
 <p><span class="sk-date">12.17 日</span><br />
 <span class="sk-time">23:05</span><br />
-<span class="sk-el">発生から 13 時間</span></p>
+<span class="sk-el">発災から 13 時間経過</span></p>
 </div>
 <div class="sk-photo">
 <div class="sk-cap">
@@ -503,11 +558,16 @@ body{overflow-x:clip}
 </div>
 </div>
 <div class="sk-chap sk-night">
-<div class="sk-ev sk-k6">
+<div class="sk-board sk-tboard sk-b18">
+<p><span class="sk-date">12.18 月</span><br />
+<span class="sk-clk"><span class="sk-d sk-ht">&nbsp;</span><span class="sk-d sk-ho">&nbsp;</span>:<span class="sk-d sk-mh">&nbsp;</span><span class="sk-d sk-ml">&nbsp;</span></span><br />
+<span class="sk-el">発災から <span class="sk-d sk-et">&nbsp;</span><span class="sk-d sk-eo">&nbsp;</span> 時間経過</span></p>
+</div>
+<div class="sk-ev sk-k6 sk-sk6">
 <div class="sk-clock">
 <p><span class="sk-date">12.18 月</span><br />
 <span class="sk-time">10:00</span><br />
-<span class="sk-el">発生から 24 時間</span></p>
+<span class="sk-el">発災から 24 時間経過</span></p>
 </div>
 <div class="sk-body">
 <div class="sk-h">
@@ -546,11 +606,16 @@ body{overflow-x:clip}
 </div>
 </div>
 <div class="sk-chap sk-night">
-<div class="sk-ev sk-k7">
+<div class="sk-board sk-tboard sk-b19">
+<p><span class="sk-date">12.19 火</span><br />
+<span class="sk-clk"><span class="sk-d sk-ht">&nbsp;</span><span class="sk-d sk-ho">&nbsp;</span>:<span class="sk-d sk-mh">&nbsp;</span><span class="sk-d sk-ml">&nbsp;</span></span><br />
+<span class="sk-el">発災から <span class="sk-d sk-et">&nbsp;</span><span class="sk-d sk-eo">&nbsp;</span> 時間経過</span></p>
+</div>
+<div class="sk-ev sk-k7 sk-sk7">
 <div class="sk-clock">
 <p><span class="sk-date">12.19 火</span><br />
 <span class="sk-time">11:00</span><br />
-<span class="sk-el">発生から 49 時間</span></p>
+<span class="sk-el">発災から 49 時間経過</span></p>
 </div>
 <div class="sk-body">
 <div class="sk-h">
@@ -570,11 +635,11 @@ body{overflow-x:clip}
 <p>署名したのは、臨時代理でも大臣でもない。一人の補佐官だった。</p>
 </div>
 </div>
-<div class="sk-ev sk-k8">
+<div class="sk-ev sk-k8 sk-sk8">
 <div class="sk-clock">
 <p><span class="sk-date">12.19 火</span><br />
 <span class="sk-time">23:30</span><br />
-<span class="sk-el">発生から 62 時間</span></p>
+<span class="sk-el">発災から 62 時間経過</span></p>
 </div>
 <div class="sk-body">
 <p>午後、各地に散った国会議員と省庁の職員がテレビ会議に集まり、臨時政府の組織を決める。深夜、残る問いは一つだった。</p>
@@ -610,16 +675,20 @@ body{overflow-x:clip}
 <div class="sk-histtitle">
 <p>62時間のあと</p>
 </div>
-<div class="sk-era">
+<div class="sk-board sk-yboard sk-byb">
+<p><span class="sk-y"><span class="sk-d sk-y1">&nbsp;</span><span class="sk-d sk-y2">&nbsp;</span><span class="sk-d sk-y3">&nbsp;</span><span class="sk-d sk-y4">&nbsp;</span>年</span><br />
+<span class="sk-mo"><span class="sk-d sk-m1">&nbsp;</span><span class="sk-d sk-m2">&nbsp;</span>月</span></p>
+</div>
+<div class="sk-era sk-yb1">
 <div class="sk-ymh">
 <p><span class="sk-y">2017年</span><br />
-<span class="sk-mo">年末</span></p>
+<span class="sk-mo">12月</span></p>
 </div>
 <div class="sk-erabody">
 <p>臨時政府は、主権が戻るまで憲法の適用を停止すると宣言する。知事たちは抗議し、やがて資金のために協力した。</p>
 </div>
 </div>
-<div class="sk-era">
+<div class="sk-era sk-yb2">
 <div class="sk-ymh">
 <p><span class="sk-y">2018年</span><br />
 <span class="sk-mo">1月</span></p>
@@ -628,7 +697,7 @@ body{overflow-x:clip}
 <p>両院は憲法70条を引いて総辞職とみなし、首班を指名する。停止したはずの憲法だった。</p>
 </div>
 </div>
-<div class="sk-era">
+<div class="sk-era sk-yb3">
 <div class="sk-ymh">
 <p><span class="sk-y">2019年</span></p>
 </div>
